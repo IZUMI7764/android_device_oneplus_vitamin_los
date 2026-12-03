@@ -16,6 +16,7 @@
           "800000000",
           "0"
         ],
+        "DefaultIndex": 10,
         "ResetOnInit": true,
         "Comments": [
           "It is userspace gov, powerhal will have exclusive and direct control of the freq"
@@ -190,6 +191,7 @@
           "250000",
           "200000"
         ],
+        "DefaultIndex": 30,
         "ResetOnInit": true
       },
       {
@@ -267,6 +269,7 @@
           "500000",
           "400000"
         ],
+        "DefaultIndex": 30,
         "ResetOnInit": true
       },
       {
@@ -338,6 +341,7 @@
           "1400000",
           "1300000"
         ],
+        "DefaultIndex": 27,
         "ResetOnInit": true
       },
       {
@@ -353,7 +357,7 @@
         "Name": "UclampTAMin",
         "Path": "/dev/cpuctl/top-app/cpu.uclamp.min",
         "Values": [
-          "0",
+          "10",
           "100"
         ],
         "DefaultIndex": 0,
@@ -363,10 +367,11 @@
         "Name": "RestrictedCpuset",
         "Path": "/dev/cpuset/restricted/cpus",
         "Values": [
-          "0-3",
-          "0-7"
+          "0-7",
+          "0-3"
         ],
-        "ResetOnInit": false
+        "DefaultIndex": 0,
+        "ResetOnInit": true
       },
       {
         "Name": "PowerHALRenderingState",
@@ -417,25 +422,25 @@
           "PowerHint": "LAUNCH",
           "Node": "CPUUltraClusterMinFreq",
           "Duration": 1500,
-          "Value": "9999999"
+          "Value": "3050000"
         },
         {
           "PowerHint": "LAUNCH",
           "Node": "CPUSuperClusterMinFreq",
           "Duration": 1500,
-          "Value": "9999999"
+          "Value": "2850000"
         },
         {
           "PowerHint": "LAUNCH",
           "Node": "CPUEfficiencyClusterMinFreq",
           "Duration": 1500,
-          "Value": "9999999"
+          "Value": "1800000"
         },
         {
           "PowerHint": "LAUNCH",
           "Node": "MemFreq",
           "Duration": 1500,
-          "Value": "9999999999"
+          "Value": "7500000000"
         },
         {
           "PowerHint": "LAUNCH",
@@ -453,37 +458,37 @@
           "PowerHint": "FIXED_PERFORMANCE",
           "Node": "CPUUltraClusterMaxFreq",
           "Duration": 0,
-          "Value": "9999999"
+          "Value": "3050000"
         },
         {
           "PowerHint": "FIXED_PERFORMANCE",
           "Node": "CPUUltraClusterMinFreq",
           "Duration": 0,
-          "Value": "9999999"
+          "Value": "3050000"
         },
         {
           "PowerHint": "FIXED_PERFORMANCE",
           "Node": "CPUSuperClusterMaxFreq",
           "Duration": 0,
-          "Value": "9999999"
+          "Value": "2850000"
         },
         {
           "PowerHint": "FIXED_PERFORMANCE",
           "Node": "CPUSuperClusterMinFreq",
           "Duration": 0,
-          "Value": "9999999"
+          "Value": "2850000"
         },
         {
           "PowerHint": "FIXED_PERFORMANCE",
           "Node": "CPUEfficiencyClusterMaxFreq",
           "Duration": 0,
-          "Value": "9999999"
+          "Value": "1800000"
         },
         {
           "PowerHint": "FIXED_PERFORMANCE",
           "Node": "CPUEfficiencyClusterMinFreq",
           "Duration": 0,
-          "Value": "9999999"
+          "Value": "1800000"
         },
         {
           "PowerHint": "FIXED_PERFORMANCE",
@@ -495,7 +500,7 @@
           "PowerHint": "FIXED_PERFORMANCE",
           "Node": "MemFreq",
           "Duration": 0,
-          "Value": "9999999999"
+          "Value": "7500000000"
         },
         {
           "PowerHint": "EXPENSIVE_RENDERING",

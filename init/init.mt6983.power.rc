@@ -29,6 +29,7 @@ on init
     write /dev/cpuset/background/cpus 0-1
     write /dev/cpuset/system-background/cpus 0-3
     write /dev/cpuset/camera-daemon/cpus 0-7
+    write /dev/cpuset/restricted/cpus 0-7
 
     # sched
     write /proc/sys/kernel/sched_migration_cost_ns 250000
@@ -77,7 +78,7 @@ on boot
 on property:sys.boot_completed=1
     # Enable ZRAM on boot_complete
     swapon_all /vendor/etc/fstab.enableswap
-    write /proc/sys/vm/swappiness 60
+    write /proc/sys/vm/swappiness 100
 
     # Adjust watermark level
     write /proc/sys/vm/watermark_scale_factor 200
@@ -105,12 +106,12 @@ on property:sys.boot_completed=1
 
     # foreground
     write /dev/cpuctl/foreground/cpu.uclamp.max max
-    write /dev/cpuctl/foreground/cpu.uclamp.min 0
+    write /dev/cpuctl/foreground/cpu.uclamp.min 5
     write /dev/cpuctl/foreground/cpu.uclamp.latency_sensitive 0
 
     # top-app
     write /dev/cpuctl/top-app/cpu.uclamp.max max
-    write /dev/cpuctl/top-app/cpu.uclamp.min 0
+    write /dev/cpuctl/top-app/cpu.uclamp.min 10
     write /dev/cpuctl/top-app/cpu.uclamp.latency_sensitive 1
 
     # background
@@ -131,7 +132,31 @@ on property:sys.boot_completed=1
 
     # Uclamp tuning
     write /proc/sys/kernel/sched_util_clamp_min_rt_default 0
-    write /proc/sys/kernel/sched_util_clamp_min 128
+    write /proc/sys/kernel/sched_util_clamp_min 1024
+
+    # PowerHAL node permissions
+    chown system system /sys/devices/system/cpu/cpu0/cpufreq/scaling_min_freq
+    chmod 0664 /sys/devices/system/cpu/cpu0/cpufreq/scaling_min_freq
+    chown system system /sys/devices/system/cpu/cpu0/cpufreq/scaling_max_freq
+    chmod 0664 /sys/devices/system/cpu/cpu0/cpufreq/scaling_max_freq
+    chown system system /sys/devices/system/cpu/cpu4/cpufreq/scaling_min_freq
+    chmod 0664 /sys/devices/system/cpu/cpu4/cpufreq/scaling_min_freq
+    chown system system /sys/devices/system/cpu/cpu4/cpufreq/scaling_max_freq
+    chmod 0664 /sys/devices/system/cpu/cpu4/cpufreq/scaling_max_freq
+    chown system system /sys/devices/system/cpu/cpu7/cpufreq/scaling_min_freq
+    chmod 0664 /sys/devices/system/cpu/cpu7/cpufreq/scaling_min_freq
+    chown system system /sys/devices/system/cpu/cpu7/cpufreq/scaling_max_freq
+    chmod 0664 /sys/devices/system/cpu/cpu7/cpufreq/scaling_max_freq
+    chown system system /sys/devices/platform/1c00f000.dvfsrc/mtk-dvfsrc-devfreq/devfreq/mtk-dvfsrc-devfreq/userspace/set_freq
+    chmod 0664 /sys/devices/platform/1c00f000.dvfsrc/mtk-dvfsrc-devfreq/devfreq/mtk-dvfsrc-devfreq/userspace/set_freq
+    chown system system /proc/gpufreqv2/fix_target_opp_index
+    chmod 0664 /proc/gpufreqv2/fix_target_opp_index
+    chown system system /dev/cpuctl/top-app/cpu.uclamp.min
+    chmod 0664 /dev/cpuctl/top-app/cpu.uclamp.min
+    chown system system /dev/cpuset/restricted/cpus
+    chmod 0664 /dev/cpuset/restricted/cpus
+    chown system system /dev/cpu_dma_latency
+    chmod 0660 /dev/cpu_dma_latency
 
     # Enable PowerHAL hint processing
     setprop vendor.powerhal.init 1
