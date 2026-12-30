@@ -124,6 +124,11 @@ on property:ro.boot.prjname=*
     # Radio
     setprop ro.product.hw ${ro.boot.prjname}
 
+on property:vendor.oplus.biometrics.fingerprint.boot_completed=1
+    # service_uff clears persist.vendor.fingerprint.sensor_type on startup,
+    # disabling isUdfps() in @2.3-service.oplus unless restored after boot_completed
+    setprop persist.vendor.fingerprint.sensor_type optical
+
 on property:sys.boot_completed=1
     # USB
     write /sys/devices/virtual/oplus_chg/usb/otg_switch 1
