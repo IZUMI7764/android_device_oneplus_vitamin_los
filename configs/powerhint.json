@@ -399,48 +399,42 @@
           "PowerHint": "INTERACTION",
           "Node": "CPUEfficiencyClusterMinFreq",
           "Duration": 58,
-          "Value": "1400000"
+          "Value": "1100000"
         },
         {
           "PowerHint": "INTERACTION",
           "Node": "CPUSuperClusterMinFreq",
           "Duration": 58,
-          "Value": "1400000"
-        },
-        {
-          "PowerHint": "INTERACTION",
-          "Node": "CPUUltraClusterMinFreq",
-          "Duration": 58,
-          "Value": "1300000"
+          "Value": "1100000"
         },
         {
           "PowerHint": "LAUNCH",
           "Node": "CPUUltraClusterMinFreq",
-          "Duration": 1500,
-          "Value": "9999999"
+          "Duration": 800,
+          "Value": "2400000"
         },
         {
           "PowerHint": "LAUNCH",
           "Node": "CPUSuperClusterMinFreq",
-          "Duration": 1500,
-          "Value": "9999999"
+          "Duration": 800,
+          "Value": "2200000"
         },
         {
           "PowerHint": "LAUNCH",
           "Node": "CPUEfficiencyClusterMinFreq",
-          "Duration": 1500,
-          "Value": "9999999"
+          "Duration": 800,
+          "Value": "1600000"
         },
         {
           "PowerHint": "LAUNCH",
           "Node": "MemFreq",
-          "Duration": 1500,
-          "Value": "9999999999"
+          "Duration": 800,
+          "Value": "5500000000"
         },
         {
           "PowerHint": "LAUNCH",
           "Node": "UclampTAMin",
-          "Duration": 1500,
+          "Duration": 800,
           "Value": "100"
         },
         {
@@ -502,12 +496,6 @@
           "Node": "PowerHALRenderingState",
           "Duration": 0,
           "Value": "EXPENSIVE_RENDERING"
-        },
-        {
-          "PowerHint": "EXPENSIVE_RENDERING",
-          "Node": "GpuPwrLevel",
-          "Duration": 0,
-          "Value": "0"
         },
         {
           "PowerHint": "ML_ACC",

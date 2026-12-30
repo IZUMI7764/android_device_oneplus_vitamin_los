@@ -17,20 +17,15 @@ ro.odm.build.media_performance_class=31
 # NFC
 ro.camera.notify_nfc=1
 
-# Radio
-persist.vendor.vonr_setting_support=1
+# Radio (persist.vendor.vonr_setting_support defined in vendor.prop)
 
-# SoC
-ro.soc.manufacturer=Mediatek
-ro.soc.model=MT6983
+# SoC (ro.soc.manufacturer / ro.soc.model defined in vendor.prop)
 
-# Project
-ro.product.hw=22823
-ro.separate.soft=22823
+# Project (ro.product.hw / ro.separate.soft set dynamically from ro.boot.prjname in init.oplus.rc)
 
 # Picture Quality
 persist.vendor.sys.pq.disp.ccorr.silky.brightness=1
 
-# Sensor
-persist.sys.enable_mtk_scp_dump=1
+# Sensor (disable continuous SCP debug dump in daily builds)
+persist.sys.enable_mtk_scp_dump=0
 ro.vendor.oplus.sensor.report_brightness=true
