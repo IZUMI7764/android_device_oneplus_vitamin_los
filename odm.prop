@@ -21,7 +21,9 @@ ro.camera.notify_nfc=1
 
 # SoC (ro.soc.manufacturer / ro.soc.model defined in vendor.prop)
 
-# Project (ro.product.hw / ro.separate.soft set dynamically from ro.boot.prjname in init.oplus.rc)
+# Project (restored: SELinux blocks vendor_init from setting default_prop dynamically)
+ro.product.hw=22823
+ro.separate.soft=22823
 
 # Picture Quality
 persist.vendor.sys.pq.disp.ccorr.silky.brightness=1
