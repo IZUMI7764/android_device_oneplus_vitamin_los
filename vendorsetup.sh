@@ -12,5 +12,5 @@ cd ../../..
 echo "Cloning Viper4FX"
 mkdir -p packages/apps
 cd packages/apps
-git clone https://github.com/TogoFire/packages_apps_ViPER4AndroidFX.git ViPER4AndroidFX
+git clone https://github.com/Redwood-AOSP/android_packages_apps_ViPER4Android.git ViPER4Android
 cd ../..
