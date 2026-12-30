@@ -103,11 +103,16 @@ on fs
     chmod 0660 /proc/touchpanel/sensitive_level
 
 on boot
-    # Display
+    # Display (include live Nord 3 node names verified via ADB)
     chown system system /dev/oplus_display
     chown system system /sys/kernel/oplus_display/dimlayer_bl_en
+    chown system system /sys/kernel/oplus_display/dim_alpha
+    chown system system /sys/kernel/oplus_display/dim_dc_alpha
     chown system system /sys/kernel/oplus_display/dynamic_osc_clock
+    chown system system /sys/kernel/oplus_display/osc
     chown system system /sys/kernel/oplus_display/notify_fppress
+    chown system system /sys/kernel/oplus_display/oplus_notify_fppress
+    chown system system /sys/kernel/oplus_display/pwm_turbo
     chown root root /sys/kernel/oplus_display/panel_serial_number
 
     chmod 0000 /sys/kernel/oplus_display/hbm
