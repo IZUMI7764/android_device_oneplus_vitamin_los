@@ -7,6 +7,27 @@
     <!-- Whether to enable framework dimming for UDFPS -->
     <bool name="config_udfpsFrameworkDimming">true</bool>
 
+    <!-- Brightness (0-255) to dimming overlay alpha (0-255) LUT to prevent optical HBM flashbang -->
+    <string-array name="config_udfpsDimmingBrightnessAlphaArray" translatable="false">
+        <item>0,255</item>
+        <item>1,242</item>
+        <item>2,230</item>
+        <item>4,225</item>
+        <item>6,220</item>
+        <item>10,210</item>
+        <item>16,200</item>
+        <item>24,188</item>
+        <item>32,175</item>
+        <item>48,155</item>
+        <item>64,138</item>
+        <item>96,108</item>
+        <item>128,84</item>
+        <item>160,60</item>
+        <item>192,38</item>
+        <item>224,18</item>
+        <item>255,0</item>
+    </string-array>
+
     <!-- Should we vibrate on an icon animation of the shelf. This should only be active if the
      vibrator is capable of subtle vibrations -->
     <bool name="config_vibrateOnIconAnimation">true</bool>
